@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система управління транспортом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Управління автопарком</h1>
+    
+    <div class="container">
+        <div class="left-panel">
+            <h3>Додати транспорт</h3>
+            <form id="addForm">
+                <select id="vType">
+                    <option value="Car">Легкове авто</option>
+                    <option value="Truck">Вантажівка</option>
+                    <option value="Motorcycle">Мотоцикл</option>
+                </select>
+                <input type="text" id="vBrand" placeholder="Бренд" required>
+                <input type="text" id="vModel" placeholder="Модель" required>
+                <input type="number" id="vYear" placeholder="Рік випуску" required>
+                <input type="number" id="vMileage" placeholder="Пробіг (км)" required>
+                
+                <div id="carFields" class="dynamic-fields">
+                    <input type="number" id="vDoors" placeholder="Кількість дверей (напр. 4)">
+                    <select id="vTransmission">
+                        <option value="Автомат">Автомат</option>
+                        <option value="Механіка">Механіка</option>
+                    </select>
+                </div>
+
+                <div id="truckFields" class="dynamic-fields" style="display: none;">
+                    <input type="number" id="vLoadCapacity" placeholder="Вантажопідйомність (кг)">
+                    <label style="color: #fff; display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="vIsLoaded" style="width: auto;"> Завантажений
+                    </label>
+                </div>
+
+                <div id="motoFields" class="dynamic-fields" style="display: none;">
+                    <select id="vMotoType">
+                        <option value="Спортивний">Спортивний</option>
+                        <option value="Круїзер">Круїзер</option>
+                    </select>
+                </div>
+
+                <button type="submit">Додати</button>
+            </form>
+
+            <h3>Статистика</h3>
+            <div id="statsBox" class="stats-card"></div>
+        </div>
+
+        <div class="right-panel">
+            <h3>Список автопарку</h3>
+            <div class="filter-group">
+                <div>
+                    <label for="filterType">Тип:</label>
+                    <select id="filterType">
+                        <option value="All">Всі</option>
+                        <option value="Car">Легкові</option>
+                        <option value="Truck">Вантажівки</option>
+                        <option value="Motorcycle">Мотоцикли</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filterYear">Рік (від):</label>
+                    <input type="number" id="filterYear" placeholder="Мін. рік">
+                </div>
+                <div>
+                    <label for="filterMileage">Пробіг (до):</label>
+                    <input type="number" id="filterMileage" placeholder="Макс. пробіг">
+                </div>
+            </div>
+            <div id="fleetList" class="fleet-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
